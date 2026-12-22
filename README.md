@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="#watch-it">Watch it</a> ·
   <a href="#how-to-play">How to play</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#run-it">Run it</a> ·
@@ -26,6 +27,14 @@
 
 > [!NOTE]
 > Gully Fielding is being tested on Android now and is not on Google Play yet. The iOS app shares the same code but has not been tested.
+
+## Watch it
+
+<p align="center">
+  <a href="https://youtu.be/TR5GIGeaONM"><img src="docs/images/video.jpg" alt="Watch the one-minute Gully Fielding video on YouTube" width="720"></a>
+</p>
+
+<p align="center"><a href="https://youtu.be/TR5GIGeaONM">▶ Watch the one-minute video on YouTube</a></p>
 
 ## How to play
 
