@@ -1,71 +1,172 @@
-# Gully Fielding
+<p align="center">
+  <img src="docs/images/banner.png" alt="Gully Fielding: night cricket for your brain" width="100%">
+</p>
 
-A night cricket puzzle. You see where every ball will go, place your friends in the way, then bowl the over.
-Kotlin Multiplatform with Compose Multiplatform. Android first, iOS from the same code.
+<p align="center">
+  <b>You know where every ball will go. Put your friends in the way.</b><br>
+  A small, original puzzle game for Android and iOS, built with Kotlin Multiplatform.
+</p>
+
+<p align="center">
+  <img alt="Kotlin 2.4.21" src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Compose Multiplatform 1.13.0" src="https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
+  <img alt="iOS 16+" src="https://img.shields.io/badge/iOS-16%2B-555555?style=flat-square&logo=apple&logoColor=white">
+  <img alt="Works offline" src="https://img.shields.io/badge/Works-offline-87932A?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#how-to-play">How to play</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#make-your-own-level">Make a level</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
+
+> [!NOTE]
+> Gully Fielding is being tested on Android now and is not on Google Play yet. The iOS app shares the same code but has not been tested.
+
+## How to play
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/gameplay.gif" alt="Placing two friends, bowling three balls and winning the over"></td>
+<td valign="top">
+
+1. **Read the lines.** Every ball shows its path before you start.
+2. **Place your friends.** Tap or drag them onto the gully.
+3. **Bowl the over** and watch your plan work, or not.
+
+**Catch it.** A dashed line is a ball in the air. Stand where it lands and the batter is out.
+
+**Save the window.** Balls bounce off the walls. If one hits a lit window, Sharma uncle comes out and the match is over.
+
+**Know your team**
+
+| | |
+|---|---|
+| **Bunty, Raju** | Stop the ball on their own spot |
+| **Pinky** | Also covers the spots on her left and right |
+| **Chhotu** | The only one who can stand on the drain |
+
+</td>
+</tr>
+</table>
+
+## Screenshots
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/2_field.png" alt="Two friends set to stop five balls"></td>
+<td width="33%"><img src="docs/images/3_catch.png" alt="A catch, with OUT across the field"></td>
+<td width="33%"><img src="docs/images/4_win.png" alt="Howzat, the win screen"></td>
+</tr>
+<tr>
+<td align="center">Set the field</td>
+<td align="center">Take the catch</td>
+<td align="center">Howzat!</td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/images/5_window.png" alt="Sharma uncle behind a broken window"></td>
+<td width="33%"><img src="docs/images/6_map.png" alt="Ten levels on a hopscotch court"></td>
+<td width="33%"><img src="docs/images/1_home.png" alt="The home screen"></td>
+</tr>
+<tr>
+<td align="center">Oh no, uncle</td>
+<td align="center">The level map</td>
+<td align="center">Home</td>
+</tr>
+</table>
+
+## What is inside
+
+- **10 hand-picked levels**, each with 3 balls to earn
+- **A voice story** that teaches the game the first time you open it
+- **Hints** from Pinky, first in words and then on the field
+- **Works offline.** Signing in is optional and only backs up your levels
+- **No ad you did not ask for.** The only ad is one you choose to watch for a hint
+- **Labels for screen readers**, and it respects the phone's "remove animations" setting
 
 ## Run it
 
-- **Android:** open this folder in Android Studio, let it sync, choose `androidApp`, press Run.
-  From a terminal: `./gradlew :androidApp:installDebug`
-- **iOS:** open `iosApp/iosApp.xcodeproj` in Xcode, choose your team under Signing, press Run.
-- **Tests:** `./gradlew :core:jvmTest`
-
 You need an Android Studio that supports Android Gradle plugin 9.3, and SDK platform 37.
-All versions are in `gradle/libs.versions.toml`.
 
-The game is complete with no setup at all. Everything below is optional until release.
+```bash
+git clone https://github.com/shyakdas/GullyFielding.git
+cd GullyFielding
+./gradlew :androidApp:installDebug
+```
 
-## Where things are
-
-| Folder | What is inside |
+| I want to | Do this |
 |---|---|
-| `core` | Rules, the 10 levels, the solver, the game flow and all its tests. Plain Kotlin, no Android |
-| `shared` | Every screen, the drawings, fonts, voice and sound effects |
-| `androidApp` | The Android app, Firebase, Play Games and the hint ad |
-| `iosApp` | The small Swift app that opens the shared screens |
-| `firebase` | Firestore security rules |
+| Run on Android | Open the folder in Android Studio, choose `androidApp`, press Run |
+| Run on iOS | Open `iosApp/iosApp.xcodeproj` in Xcode, choose your team under Signing, press Run |
+| Run the tests | `./gradlew :core:jvmTest` |
 
-To change or add a level, edit `Levels.kt`, then run the tests. They prove that each level can be won,
-that three balls are possible, and that the hint is right. A new level also needs its win count in `LevelsTest`
-and a place on the map in `hopscotch` (`MenuScreens.kt`).
+The game needs no keys and no setup. Firebase, Play Games and ads stay off until you add your own accounts.
+Those steps are in **[docs/RELEASE.md](docs/RELEASE.md)**.
 
-All text is in `Words.kt`, `Levels.kt` and the screens.
+## How it is built
 
-## Turn on Firebase ("send love" and saving)
+One Kotlin codebase draws every screen on both phones. There are no picture files in the game: the people,
+the scooters and the gully are all drawn in code.
 
-1. Create a Firebase project and add an Android app with the package `com.shyakdas.gullyfielding`.
-   Add the SHA-1 of your debug key, your upload key and the Play app signing key.
-2. Put `google-services.json` in `androidApp/`. The build notices it by itself.
-3. Authentication: turn on **Anonymous** and **Play Games**.
-4. Create a Firestore database and publish `firebase/firestore.rules`.
+```mermaid
+flowchart LR
+    core["core<br/>rules, levels, solver, game flow"] --> shared["shared<br/>screens, art, voice, sound"]
+    shared --> android["androidApp<br/>Firebase, Play Games, ads"]
+    shared --> ios["iosApp<br/>small Swift shell"]
+```
 
-Hearts are in the `loves` collection, one document per player. The number of documents is your love count.
+| Module | What it does |
+|---|---|
+| [`core`](core) | Pure Kotlin with no Android in it, so all 29 tests run on the JVM without a phone |
+| [`shared`](shared) | Compose Multiplatform screens, drawings, fonts, voice and sound effects |
+| [`androidApp`](androidApp) | The Android app, plus online saving and the optional ads |
+| [`iosApp`](iosApp) | The Swift app that opens the shared screens |
 
-## Turn on Play Games sign-in
+**Three ideas worth a look**
 
-1. Play Console > Play Games services > Configuration. Link the same Google Cloud project as Firebase.
-2. Add a **Game server** credential (the web client) and an **Android** credential.
-3. Paste the web client id and secret into the Play Games provider in Firebase Authentication.
-4. Set `gully.playGames.projectId` in `gradle.properties` to the project id from step 1.
-5. Add yourself as a tester while it is not published.
+- **Levels that prove themselves.** [`Solver.kt`](core/src/commonMain/kotlin/com/shyakdas/gully/core/Solver.kt) tries every way to place the team. The tests use it to show that each level can be won, that three balls are possible, and that the hint is right.
+- **A ball that never stutters.** The path is worked out first, then the screen asks [`Flight.kt`](core/src/commonMain/kotlin/com/shyakdas/gully/core/Flight.kt) where the ball is for each frame.
+- **A whole game in one test.** [`GameTest.kt`](core/src/commonTest/kotlin/com/shyakdas/gully/core/GameTest.kt) plays from the first launch to the end of level 10.
 
-Until both parts are set, the "Save progress" buttons stay hidden.
+## Make your own level
 
-## Before release
+A level is a few lines in [`Levels.kt`](core/src/commonMain/kotlin/com/shyakdas/gully/core/Levels.kt):
 
-- `applicationId` can never change after the first upload. Check that you like `com.shyakdas.gullyfielding`.
-- **Ads:** put your AdMob ids in `gradle.properties` and set up a privacy message in AdMob.
-  With the test ids, release builds give the hint for free.
-- **Age group:** the game has cartoon children. If you choose an audience that includes under 13s in Play Console,
-  Google's Families policy applies, and the ad requests must then be marked as child-directed.
-- **Privacy policy and Data safety form:** needed once Firebase or ads are on. Also offer a way to delete saved data.
-- **Signing:** create `keystore.properties` in this folder (git ignores it) with
-  `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `./gradlew :androidApp:bundleRelease`.
+```kotlin
+Level(
+    id = "gully_002",
+    number = 2,
+    title = "Two balls, one Bunty",
+    tip = "One friend can stop two balls if the lines cross.",
+    hint = "Find the one spot where both lines meet.",
+    balls = listOf(
+        Ball.Ground(dx = 1),
+        Ball.Ground(dx = -1),
+    ),
+    kids = listOf(Kid.BUNTY),
+    catches = 0,
+    answer = listOf(Placement(Kid.BUNTY, Spot(2, 2))),
+)
+```
 
-## Not in this version
+Change it, then run `./gradlew :core:jvmTest`. If a level cannot be won, or the hint is wrong, the test tells you.
+A new level also needs its number of answers in `LevelsTest` and a place in `hopscotch` in `MenuScreens.kt`.
 
-- iOS has no online saving, love delivery or ads yet. It uses the offline defaults in `Services.kt`.
-- Levels ship inside the app. New ones come with an app update.
-- No "remove ads" purchase, because the only ad is one the player chooses to watch.
+## Roadmap
 
-Font: Baloo 2, SIL Open Font License, see `FONT_LICENSE.txt`.
+- [x] 10 levels, story, hints and saved progress
+- [ ] Test on real phones and release on Google Play
+- [ ] Level 11 and up, where Sharma uncle joins your team
+- [ ] Online saving on iOS
+- [ ] Hindi and Bengali
+
+## Credits
+
+- Font: [Baloo 2](https://fonts.google.com/specimen/Baloo+2), under the SIL Open Font License ([copy](FONT_LICENSE.txt))
+- Voice: made with [Kokoro](https://github.com/hexgrad/kokoro), an open text-to-speech model
+
+Made by [shyakdas](https://shyakdas.github.io), who also made **[Power Cut](https://github.com/shyakdas/PowerCut)**, a puzzle about one inverter and a family of five.
